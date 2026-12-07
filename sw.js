@@ -1,4 +1,4 @@
-/* 流式传输层：只搬运 Range，不接触密钥、token 或解密逻辑。 */
+
 const streams = new Map();
 const pending = new Map();
 const MAX_SPAN = 4 * 1024 * 1024;
@@ -14,7 +14,7 @@ self.addEventListener('message', function (e) {
     const port = e.ports && e.ports[0];
     if (!port) return;
     const old = streams.get(d.id);
-    if (old) { try { old.port.close(); } catch (err) {} }
+    if (old) { try { old.port.close(); } catch {} }
     streams.set(d.id, {
       id: d.id,
       total: Number(d.total) || 0,
@@ -30,12 +30,12 @@ self.addEventListener('message', function (e) {
       clearTimeout(job.timer);
       job.resolve(m.error || !m.buffer ? null : m.buffer);
     };
-    try { port.start(); } catch (err) {}
+    try { port.start(); } catch {}
     port.postMessage({ type: 'ready', v: 2 });
   } else if (d.type === 'drop' && d.id) {
     const s = streams.get(d.id);
     if (!s) return;
-    try { s.port.close(); } catch (err) {}
+    try { s.port.close(); } catch {}
     streams.delete(d.id);
   }
 });
@@ -50,7 +50,7 @@ function readRange(s, start, end) {
     pending.set(reqId, { resolve: resolve, timer: timer });
     try {
       s.port.postMessage({ type: 'read', reqId: reqId, id: s.id, start: start, end: end });
-    } catch (err) {
+    } catch {
       pending.delete(reqId);
       clearTimeout(timer);
       resolve(null);
