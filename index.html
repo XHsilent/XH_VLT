@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" style="background:#070a18;overflow:hidden;overflow:clip;overscroll-behavior:none;scrollbar-width:none">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>&#x56;&#x4c;&#x54;</title>
+<meta name="theme-color" content="#0d1117">
+<link rel="canonical" href="https://xhsilent.github.io/XH_VLT/">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234f8cff%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236ee7b7%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%230d1117%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M18%2020%20L32%2046%20L46%2020%22%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%225%22%0A%20%20%20%20%20%20%20%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E">
+<script>
+(function(){
+var P='vlt.reset.pending',E=0.01,navigating=false;
+function vv(){return window.visualViewport||null;}
+function zoomed(){var v=vv();return !!v&&Math.abs(v.scale-1)>E;}
+function pending(){try{return sessionStorage.getItem(P)==='1';}catch(e){return false;}}
+function clearPending(){try{sessionStorage.removeItem(P);}catch(e){}}
+function canonical(){return location.pathname+location.hash;}
+function meta(){
+var old=document.querySelectorAll('meta[name="viewport"]');
+for(var i=0;i<old.length;i++)if(old[i].parentNode)old[i].parentNode.removeChild(old[i]);
+var m=document.createElement('meta');m.name='viewport';m.content='width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';document.head.appendChild(m);
+void document.documentElement.offsetWidth;
+}
+function scroll(){try{window.scrollTo(0,0);var d=document.documentElement,b=document.body;if(d){d.scrollTop=0;d.scrollLeft=0;}if(b){b.scrollTop=0;b.scrollLeft=0;}}catch(e){}}
+function showFallback(){var el=document.getElementById('vlt-zoom-reset');if(!el)return;var a=el.querySelector('a');if(a)a.href=canonical();el.hidden=false;}
+function maybeFallback(){var el=document.getElementById('vlt-zoom-reset');if(!zoomed()){if(el)el.hidden=true;clearPending();return;}if(pending())showFallback();}
+function reset(opt){
+var nav=!opt||opt.navigate!==false;
+if(!zoomed()){clearPending();var el=document.getElementById('vlt-zoom-reset');if(el)el.hidden=true;return false;}
+if(nav&&!navigating&&!pending()&&/^https?:$/.test(location.protocol)){
+navigating=true;
+try{sessionStorage.setItem(P,'1');}catch(e){navigating=false;clearPending();return false;}
+try{location.reload();return true;}catch(e){navigating=false;clearPending();}
+}
+try{if(vv()&&typeof vv().resetScale==='function')vv().resetScale();}catch(e){}
+try{meta();}catch(e){}
+scroll();
+if(pending())setTimeout(maybeFallback,600);
+return false;
+}
+try{if(location.search)history.replaceState(null,'',canonical());}catch(e){}
+window.__VLT_RESET_VIEWPORT=reset;
+reset({navigate:true});
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false,capture:true});
+document.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
+window.addEventListener('pageshow',function(){reset({navigate:false});});
+})();
+</script>
+<style>
+html,body{margin:0;width:100%;max-width:100%;height:100%;background:#070a18;color:#dceaff;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;overflow:clip;overscroll-behavior:none;scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+body{touch-action:none}
+body.vlt-unlocked{touch-action:pan-x pan-y}
+#vlt-boot{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(900px 520px at 70% 18%,rgba(34,63,112,.22),transparent 62%),#070a18;transition:opacity .25s ease;pointer-events:none}
+#vlt-boot.done{opacity:0}
+.vlt-boot-mark{width:54px;height:54px;border-radius:16px;border:1px solid rgba(120,175,255,.28);display:grid;place-items:center;background:rgba(15,30,58,.55);box-shadow:0 0 34px rgba(70,130,230,.18);position:relative}
+.vlt-boot-mark:before{content:"";width:14px;height:14px;border-radius:50%;background:#7aa8ff;box-shadow:0 0 18px rgba(122,168,255,.8);animation:vltPulse 1.8s ease-in-out infinite}
+#vlt-boot p{margin:0;font-size:12.5px;letter-spacing:.08em;color:rgba(175,205,245,.62)}
+#vlt-boot.error .vlt-boot-mark:before{background:#ff8f8f;box-shadow:0 0 18px rgba(255,120,120,.7);animation:none}
+#vlt-boot.error p{color:rgba(255,180,170,.82)}
+@keyframes vltPulse{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.15);opacity:1}}
+#vlt-zoom-reset{position:fixed;left:12px;right:12px;bottom:12px;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;background:rgba(15,30,58,.96);border:1px solid rgba(130,180,250,.28);color:#dceaff;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#vlt-zoom-reset[hidden]{display:none}
+#vlt-zoom-reset a{color:#9dc4ff;text-decoration:none;white-space:nowrap}
+</style>
+</head>
+<body style="margin:0;height:100%;background:#070a18;overflow:hidden;overflow:clip;overscroll-behavior:none;scrollbar-width:none">
+<div id="root"></div>
+<div id="vlt-boot"><div class="vlt-boot-mark"></div><p>&#x6b63;&#x5728;&#x8f7d;&#x5165;&#x661f;&#x56fe;&#x2026;</p></div>
+<div id="vlt-zoom-reset" hidden><span>&#x9875;&#x9762;&#x7f29;&#x653e;&#x672a;&#x590d;&#x4f4d;</span><a href="#" target="_blank" rel="noopener">&#x91cd;&#x5f00;</a></div>
+<script>window.__VLT_RESET_VIEWPORT&&window.__VLT_RESET_VIEWPORT({navigate:true});</script>
+<script type="module" src="loader.js?v=1797257694880"></script>
+</body>
+</html>
