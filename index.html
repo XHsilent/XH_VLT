@@ -41,6 +41,37 @@ return false;
 }
 try{if(location.search)history.replaceState(null,'',canonical());}catch(e){}
 window.__VLT_RESET_VIEWPORT=reset;
+var stageStableW=0,stageStableH=0,stageLockH=0;
+function stageIsField(el){
+  if(!el||el.nodeType!==1)return false;
+  try{
+    if(el.matches&&el.matches('input,textarea,select,[contenteditable="true"]'))return true;
+    if(el.contentDocument&&stageIsField(el.contentDocument.activeElement))return true;
+  }catch(e){}
+  return false;
+}
+function stageSync(){
+  var d=document.documentElement,vv=window.visualViewport;
+  var cw=d.clientWidth||0,ch=d.clientHeight||0,iw=window.innerWidth||0,ih=window.innerHeight||0;
+  var vw=vv?vv.width:0,vh=vv?vv.height:0;
+  var w=Math.max(cw,iw,vw||0),h=Math.max(ch,ih,vh||0);
+  if(!w||!h)return;
+  if(!stageStableW||Math.abs(w-stageStableW)>80){stageStableW=w;stageStableH=h;stageLockH=0;}
+  if(!stageLockH&&stageIsField(document.activeElement))stageLockH=stageStableH;
+  if(stageLockH&&h>=stageLockH-2)stageLockH=0;
+  var transient=stageIsField(document.activeElement)||(vh>0&&vh<ih-40)||(stageLockH&&h<stageLockH);
+  if(transient){w=Math.max(w,stageStableW);h=Math.max(h,stageStableH);}
+  else{stageStableW=w;stageStableH=h;}
+  d.style.setProperty('--vlt-stage-w',w+'px');
+  d.style.setProperty('--vlt-stage-h',h+'px');
+}
+stageSync();
+window.addEventListener('resize',stageSync);
+window.addEventListener('orientationchange',function(){stageStableW=0;stageSync();});
+window.addEventListener('load',stageSync);
+document.addEventListener('focusin',stageSync);
+document.addEventListener('focusout',function(){setTimeout(stageSync,120);});
+try{var svv=window.visualViewport;if(svv){svv.addEventListener('resize',stageSync);svv.addEventListener('scroll',stageSync);}}catch(e){}
 reset({navigate:true});
 document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false,capture:true});
 document.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
@@ -70,6 +101,6 @@ body.vlt-unlocked{touch-action:pan-x pan-y}
 <div id="vlt-boot"><div class="vlt-boot-mark"></div><p>&#x6b63;&#x5728;&#x8f7d;&#x5165;&#x661f;&#x56fe;&#x2026;</p></div>
 <div id="vlt-zoom-reset" hidden><span>&#x9875;&#x9762;&#x7f29;&#x653e;&#x672a;&#x590d;&#x4f4d;</span><a href="#" target="_blank" rel="noopener">&#x91cd;&#x5f00;</a></div>
 <script>window.__VLT_RESET_VIEWPORT&&window.__VLT_RESET_VIEWPORT({navigate:true});</script>
-<script type="module" src="loader.js?v=1797334444546"></script>
+<script type="module" src="loader.js?v=1797335021492"></script>
 </body>
 </html>
