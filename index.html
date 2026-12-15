@@ -41,7 +41,7 @@ return false;
 }
 try{if(location.search)history.replaceState(null,'',canonical());}catch(e){}
 window.__VLT_RESET_VIEWPORT=reset;
-var stageStableW=0,stageStableH=0,stageLockH=0;
+var stageStableW=0,stageStableH=0,stageLockH=0,stageFocused=false;
 function stageIsField(el){
   if(!el||el.nodeType!==1)return false;
   try{
@@ -59,7 +59,7 @@ function stageSync(){
   if(!stageStableW||Math.abs(w-stageStableW)>80){stageStableW=w;stageStableH=h;stageLockH=0;}
   if(!stageLockH&&stageIsField(document.activeElement))stageLockH=stageStableH;
   if(stageLockH&&h>=stageLockH-2)stageLockH=0;
-  var transient=stageIsField(document.activeElement)||(vh>0&&vh<ih-40)||(stageLockH&&h<stageLockH);
+  var transient=stageFocused||stageIsField(document.activeElement)||(vh>0&&vh<ih-40)||(stageLockH&&h<stageLockH);
   if(transient){w=Math.max(w,stageStableW);h=Math.max(h,stageStableH);}
   else{stageStableW=w;stageStableH=h;}
   d.style.setProperty('--vlt-stage-w',w+'px');
@@ -69,8 +69,13 @@ stageSync();
 window.addEventListener('resize',stageSync);
 window.addEventListener('orientationchange',function(){stageStableW=0;stageSync();});
 window.addEventListener('load',stageSync);
-document.addEventListener('focusin',stageSync);
-document.addEventListener('focusout',function(){setTimeout(stageSync,120);});
+document.addEventListener('focusin',function(e){
+  if(stageIsField(e.target)){stageFocused=true;if(!stageLockH)stageLockH=stageStableH;}
+  stageSync();
+},true);
+document.addEventListener('focusout',function(){
+  setTimeout(function(){stageFocused=false;stageSync();},420);
+});
 try{var svv=window.visualViewport;if(svv){svv.addEventListener('resize',stageSync);svv.addEventListener('scroll',stageSync);}}catch(e){}
 reset({navigate:true});
 document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false,capture:true});
@@ -101,6 +106,6 @@ body.vlt-unlocked{touch-action:pan-x pan-y}
 <div id="vlt-boot"><div class="vlt-boot-mark"></div><p>&#x6b63;&#x5728;&#x8f7d;&#x5165;&#x661f;&#x56fe;&#x2026;</p></div>
 <div id="vlt-zoom-reset" hidden><span>&#x9875;&#x9762;&#x7f29;&#x653e;&#x672a;&#x590d;&#x4f4d;</span><a href="#" target="_blank" rel="noopener">&#x91cd;&#x5f00;</a></div>
 <script>window.__VLT_RESET_VIEWPORT&&window.__VLT_RESET_VIEWPORT({navigate:true});</script>
-<script type="module" src="loader.js?v=1797335021492"></script>
+<script type="module" src="loader.js?v=1797335870867"></script>
 </body>
 </html>
