@@ -81,8 +81,10 @@ body.vlt-unlocked{touch-action:pan-x pan-y}
 .vlt-boot-kicker{font:9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.34em;color:rgba(120,170,240,.55)}
 .vlt-boot-core h1{margin:0;font-size:25px;line-height:1.25;font-weight:300;letter-spacing:.18em;color:#e8f2ff;text-shadow:0 0 24px rgba(90,150,255,.32)}
 .vlt-boot-core p{margin:0;min-height:18px;font-size:11px;letter-spacing:.12em;color:rgba(165,195,240,.62);text-align:center}
-.vlt-boot-scan{width:170px;height:2px;border-radius:2px;background:rgba(110,150,220,.12);overflow:hidden;position:relative}
-.vlt-boot-scan i{position:absolute;top:0;left:-40%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(150,205,255,.95),transparent);animation:vltScan 1.8s ease-in-out infinite}
+.vlt-boot-progress{width:190px;height:3px;border-radius:3px;background:rgba(110,150,220,.14);overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px rgba(120,160,230,.08)}
+.vlt-boot-progress i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,rgba(86,136,255,.75),rgba(170,220,255,.98));box-shadow:0 0 12px rgba(110,170,255,.55)}
+.vlt-boot-progress-info{display:flex;justify-content:space-between;gap:10px;width:190px;font:8.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:rgba(120,160,225,.48)}
+.vlt-boot-progress-info b{font-weight:500;color:rgba(190,220,255,.86)}
 .vlt-boot-panel{position:relative;overflow:hidden;padding:12px 13px 10px;border-radius:16px;border:1px solid rgba(115,155,220,.18);background:linear-gradient(135deg,rgba(10,22,42,.76),rgba(8,15,30,.64));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(160,200,255,.08)}
 .vlt-boot-panel:before{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(130,180,255,.65),transparent)}
 .vlt-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
@@ -130,7 +132,8 @@ body.vlt-unlocked{touch-action:pan-x pan-y}
       <div class="vlt-boot-kicker">&#x44;&#x45;&#x45;&#x50; &#x53;&#x50;&#x41;&#x43;&#x45; &#x4e;&#x45;&#x54;&#x57;&#x4f;&#x52;&#x4b;</div>
       <h1>&#x6b63;&#x5728;&#x63a5;&#x5165;&#x661f;&#x56fe;</h1>
       <p>&#x6b63;&#x5728;&#x8f7d;&#x5165;&#x661f;&#x56fe;&#x2026;</p>
-      <div class="vlt-boot-scan" aria-hidden="true"><i></i></div>
+      <div class="vlt-boot-progress"><i id="vlt-boot-progress-bar"></i></div>
+      <div class="vlt-boot-progress-info"><span>&#x53;&#x54;&#x41;&#x52;&#x54;&#x55;&#x50; &#x53;&#x45;&#x51;&#x55;&#x45;&#x4e;&#x43;&#x45;</span><b id="vlt-info-progress">&#x30;&#x25;</b></div>
     </main>
     <footer class="vlt-boot-panel">
       <div class="vlt-info-grid">
@@ -145,6 +148,6 @@ body.vlt-unlocked{touch-action:pan-x pan-y}
 </div>
 <div id="vlt-zoom-reset" hidden><span>&#x9875;&#x9762;&#x7f29;&#x653e;&#x672a;&#x590d;&#x4f4d;</span><a href="#" target="_blank" rel="noopener">&#x91cd;&#x5f00;</a></div>
 <script>window.__VLT_RESET_VIEWPORT&&window.__VLT_RESET_VIEWPORT({navigate:true});</script>
-<script type="module" src="loader.js?v=1797440593844"></script>
+<script type="module" src="loader.js?v=1797440957090"></script>
 </body>
 </html>
