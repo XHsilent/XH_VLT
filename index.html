@@ -69,14 +69,12 @@ body.vlt-unlocked{touch-action:pan-x pan-y}
 .orbit-ring.r1:before{content:"";position:absolute;top:-2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#c7e0ff;box-shadow:0 0 10px rgba(160,205,255,.95)}
 .orbit-ring.r2:before{content:"";position:absolute;bottom:-1.5px;left:50%;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#89abff}
 .orbit-core{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#c7e3ff;box-shadow:0 0 18px rgba(140,195,255,.9),0 0 40px rgba(90,140,255,.35);animation:vltCore 2.4s ease-in-out infinite}
-.vlt-boot-progress{width:180px;max-width:64vw;height:2px;border-radius:2px;background:rgba(110,150,220,.14);overflow:hidden;position:relative}
+.vlt-boot-status{margin:0;font-size:10.5px;line-height:1.4;letter-spacing:.16em;color:rgba(165,195,240,.62);text-align:center}
+.vlt-boot-progress-row{display:flex;align-items:center;gap:10px;width:200px;max-width:66vw}
+.vlt-boot-progress{flex:1;height:2px;border-radius:2px;background:rgba(110,150,220,.14);overflow:hidden;position:relative}
 .vlt-boot-progress i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,rgba(86,136,255,.7),rgba(180,225,255,.98));box-shadow:0 0 10px rgba(110,170,255,.55)}
-#vlt-boot-error{
-  display:none;margin:0;max-width:260px;text-align:center;
-  font:10px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;
-  color:rgba(255,190,180,.85);
-}
-#vlt-boot.error #vlt-boot-error{display:block}
+.vlt-boot-progress-row b{min-width:27px;text-align:right;font:9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:400;color:rgba(185,215,255,.72)}
+#vlt-boot.error .vlt-boot-status{color:rgba(255,190,180,.88)}
 #vlt-boot.error .orbit-core{background:#ff9f9f;box-shadow:0 0 18px rgba(255,120,120,.7)}
 #vlt-boot.error .orbit-ring{animation-duration:20s}
 @keyframes vltSpin{to{transform:rotate(360deg)}}
@@ -100,12 +98,15 @@ body.vlt-unlocked{touch-action:pan-x pan-y}
       <span class="orbit-ring r2"></span>
       <span class="orbit-core"></span>
     </div>
-    <div class="vlt-boot-progress"><i id="vlt-boot-progress-bar"></i></div>
-    <p id="vlt-boot-error" role="alert"></p>
+    <p class="vlt-boot-status" id="vlt-boot-status">&#x6b63;&#x5728;&#x8f7d;&#x5165;&#x661f;&#x56fe;&#x2026;</p>
+    <div class="vlt-boot-progress-row">
+      <div class="vlt-boot-progress"><i id="vlt-boot-progress-bar"></i></div>
+      <b id="vlt-info-progress">&#x30;&#x25;</b>
+    </div>
   </div>
 </div>
 <div id="vlt-zoom-reset" hidden><span>&#x9875;&#x9762;&#x7f29;&#x653e;&#x672a;&#x590d;&#x4f4d;</span><a href="#" target="_blank" rel="noopener">&#x91cd;&#x5f00;</a></div>
 <script>window.__VLT_RESET_VIEWPORT&&window.__VLT_RESET_VIEWPORT({navigate:true});</script>
-<script type="module" src="loader.js?v=1797443551487"></script>
+<script type="module" src="loader.js?v=1797443670609"></script>
 </body>
 </html>
