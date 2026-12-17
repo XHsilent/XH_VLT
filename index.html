@@ -78,6 +78,14 @@ body.vlt-unlocked{touch-action:pan-x pan-y}
 #vlt-boot.error .orbit-ring{animation-duration:20s}
 @keyframes vltSpin{to{transform:rotate(360deg)}}
 @keyframes vltCore{0%,100%{transform:scale(.82)}50%{transform:scale(1.12)}}
+#vlt-boot-clouds,#vlt-boot-clouds-front{transform-origin:50% 52%;will-change:transform;animation:vltCloudSway 13s ease-in-out infinite alternate}
+@keyframes vltCloudSway{
+  0%{transform:translate3d(-1.05%,-.55%,0) scale(1.04)}
+  38%{transform:translate3d(.75%,.65%,0) scale(1.055)}
+  72%{transform:translate3d(1.05%,-.35%,0) scale(1.045)}
+  100%{transform:translate3d(-.65%,.5%,0) scale(1.06)}
+}
+
 @media (max-height:560px){
   .vlt-boot-orbit{width:58px;height:58px}
   .orbit-ring.r2{inset:10px}
@@ -106,6 +114,6 @@ body.vlt-unlocked{touch-action:pan-x pan-y}
 </div>
 <div id="vlt-zoom-reset" hidden><span>&#x9875;&#x9762;&#x7f29;&#x653e;&#x672a;&#x590d;&#x4f4d;</span><a href="#" target="_blank" rel="noopener">&#x91cd;&#x5f00;</a></div>
 <script>window.__VLT_RESET_VIEWPORT&&window.__VLT_RESET_VIEWPORT({navigate:true});</script>
-<script type="module" src="loader.js?v=1797505890455"></script>
+<script type="module" src="loader.js?v=1797506417779"></script>
 </body>
 </html>
